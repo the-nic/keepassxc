@@ -56,7 +56,7 @@ KdbxXmlReader::KdbxXmlReader(quint32 version, QHash<QString, QByteArray> binaryP
 QSharedPointer<Database> KdbxXmlReader::readDatabase(const QString& filename)
 {
     QFile file(filename);
-    file.open(QIODeviceBase::ReadOnly);
+    (void)file.open(QIODeviceBase::ReadOnly);
     return readDatabase(&file);
 }
 

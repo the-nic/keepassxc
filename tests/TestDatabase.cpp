@@ -239,7 +239,7 @@ void TestDatabase::testEmptyRecycleBinWithHierarchicalData()
     QVERIFY(db->metadata()->recycleBin()->children().empty());
 
     QTemporaryFile afterCleanup;
-    afterCleanup.open();
+    (void)afterCleanup.open();
 
     KeePass2Writer writer;
     writer.writeDatabase(&afterCleanup, db.data());

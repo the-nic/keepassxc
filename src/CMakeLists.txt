@@ -321,11 +321,12 @@ find_package(Qt6 REQUIRED COMPONENTS Core5Compat)
 
 # SVG Widgets
 find_package(Qt6 REQUIRED COMPONENTS SvgWidgets)
+find_package(Qt6 REQUIRED COMPONENTS GuiPrivate)
 
 # Core Library Definition
 add_library(keepassxc_core STATIC ${core_SOURCES})
 set_target_properties(keepassxc_core PROPERTIES COMPILE_DEFINITIONS KPXC_BUILDING_CORE)
-target_link_libraries(keepassxc_core 
+target_link_libraries(keepassxc_core
         ${qrcode_LIB}
         Qt6::Core
         Qt6::Core5Compat

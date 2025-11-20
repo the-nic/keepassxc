@@ -78,7 +78,7 @@ void KdbxXmlWriter::writeDatabase(QIODevice* device,
 void KdbxXmlWriter::writeDatabase(const QString& filename, Database* db)
 {
     QFile file(filename);
-    file.open(QIODevice::WriteOnly | QIODevice::Truncate);
+    (void)file.open(QIODevice::WriteOnly | QIODevice::Truncate);
     writeDatabase(&file, db);
 }
 

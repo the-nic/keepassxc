@@ -49,22 +49,22 @@ namespace Utils
     void setDefaultTextStreams()
     {
         auto fd = new QFile();
-        fd->open(stdout, QIODevice::WriteOnly);
+        (void)fd->open(stdout, QIODevice::WriteOnly);
         STDOUT.setDevice(fd);
 
         fd = new QFile();
-        fd->open(stderr, QIODevice::WriteOnly);
+        (void)fd->open(stderr, QIODevice::WriteOnly);
         STDERR.setDevice(fd);
 
         fd = new QFile();
-        fd->open(stdin, QIODevice::ReadOnly);
+        (void)fd->open(stdin, QIODevice::ReadOnly);
         STDIN.setDevice(fd);
 
         fd = new QFile();
 #ifdef Q_OS_WIN
-        fd->open(fopen("nul", "w"), QIODevice::WriteOnly);
+        (void)fd->open(fopen("nul", "w"), QIODevice::WriteOnly);
 #else
-        fd->open(fopen("/dev/null", "w"), QIODevice::WriteOnly);
+        (void)fd->open(fopen("/dev/null", "w"), QIODevice::WriteOnly);
 #endif
         DEVNULL.setDevice(fd);
 

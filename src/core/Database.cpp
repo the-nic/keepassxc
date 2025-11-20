@@ -520,7 +520,7 @@ bool Database::import(const QString& xmlExportPath, QString* error)
 {
     KdbxXmlReader reader(KeePass2::FILE_VERSION_4);
     QFile file(xmlExportPath);
-    file.open(QIODevice::ReadOnly);
+    (void)file.open(QIODevice::ReadOnly);
 
     reader.readDatabase(&file, this);
 
